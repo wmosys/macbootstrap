@@ -22,6 +22,18 @@ function init_git() {
 
     ssh-add -K $HOME/.ssh/id_rsa_mosy_outlook
 
+    # ssh key - id_ed25519_mosy_outlook
+    if [[ ! -f $HOME/.ssh/id_ed25519_mosy_outlook ]]; then
+        chmod 400 $HOME/.macbootstrap/config/id_ed25519_mosy_outlook
+        ln -s $HOME/.macbootstrap/config/id_ed25519_mosy_outlook $HOME/.ssh/
+    fi
+
+    if [[ ! -f $HOME/.ssh/id_ed25519_mosy_outlook.pub ]]; then
+        ln -s $HOME/.macbootstrap/config/id_ed25519_mosy_outlook.pub $HOME/.ssh/
+    fi
+
+    ssh-add -K $HOME/.ssh/id_ed25519_mosy_outlook
+
     # ssh key - id_rsa_kayak_mosy
     if [[ ! -f $HOME/.ssh/id_rsa_kayak_mosy ]]; then
         chmod 400 $HOME/.macbootstrap/config/id_rsa_kayak_mosy
@@ -76,7 +88,8 @@ function install_personal_apps() {
     brew install windows-app
     brew install waegisub
     brew install cc-switch
-    brew install telegram-desktop
+    brew install textsniper
+    brew install PasteNow
 }
 
 

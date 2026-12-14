@@ -30,9 +30,10 @@
 
 封装为 `proxy` 命令，简写 `p`，通过 export 环境变量让终端命令（curl、git、npm 等）走本地代理，只影响当前 shell 会话，不影响 GUI 应用。端口在 `platform.mac.sh` 顶部的 `PROXY_HTTP_PORT` / `PROXY_SOCKS_PORT` 修改：
 
-- `p on`：开启终端代理（设置 `http_proxy`/`https_proxy`/`all_proxy` 及大写、`no_proxy` 变量），并自动检测连通性
+- `p on`：开启终端代理（设置 `http_proxy`/`https_proxy`/`all_proxy` 及大写、`no_proxy` 变量）
 - `p off`：关闭终端代理（清除相关环境变量）
-- `p s`：查看当前代理变量与连通性（经代理访问 `google.com/generate_204`）
+- `p s`：查看当前代理变量
+- `p on -c` / `p s -c`：附加连通性检查（经代理访问 `google.com/generate_204`）；连通性检查默认不执行，需显式传 `-c`
 
 ## 网络与系统信息
 

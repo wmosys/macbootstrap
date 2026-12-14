@@ -53,11 +53,11 @@ Host Mosys-GitHub
 # 码云
 Host Mosys-Gitee
     HostName gitee.com
-    User mo679@hotmail.com
+    User mmosy@outlook.com
     # PreferredAuthentications publickey
     IdentityFile /Users/mosy/.ssh/id_rsa_mosy
-    # UseKeychain yes
-    # AddKeysToAgent yes
+    UseKeychain yes
+    AddKeysToAgent yes
 
 # tencent-cloud
 Host tx-cloud-mosy
@@ -178,18 +178,6 @@ Host pve-app
     Port 22
     IdentityFile /Users/mosy/.ssh/id_rsa_mosy_outlook
 
-Host pve-ai1
-    User root
-    HostName 10.88.20.11
-    Port 22
-    IdentityFile /Users/mosy/.ssh/id_rsa_mosy_outlook
-
-Host pve-hermes
-    User root
-    HostName 10.88.20.12
-    Port 22
-    IdentityFile /Users/mosy/.ssh/id_rsa_mosy_outlook
-
 # PVE Clash
 Host pve-clash
     User root
@@ -211,51 +199,6 @@ Host pve-apm
     Port 22
     IdentityFile /Users/mosy/.ssh/id_rsa_mosy_outlook
 
-# iStore
-Host istore
-    User root
-    HostName 10.88.20.200
-    Port 22
-    IdentityFile /Users/mosy/.ssh/id_rsa_mosy_outlook
-
-
-# ------------------------------------------------------------
-# HomeLab-YY
-# ------------------------------------------------------------
-
-# PVE-YY
-Host pve-yy
-    User root
-    HostName 10.188.88.10
-    Port 22
-    IdentityFile /Users/mosy/.ssh/id_rsa_mosy_outlook
-
-# PVE-YY-Gateway
-Host pve-yy-gateway
-    User root
-    HostName 10.188.88.20
-    Port 22
-    IdentityFile /Users/mosy/.ssh/id_rsa_mosy_outlook
-
-# PVE-YY-DNS
-Host pve-yy-dns
-    User root
-    HostName 10.188.88.21
-    Port 22
-    IdentityFile /Users/mosy/.ssh/id_rsa_mosy_outlook
-
-# PVE-YY-APP
-Host pve-yy-app
-    User root
-    HostName 10.188.88.22
-    Port 22
-    IdentityFile /Users/mosy/.ssh/id_rsa_mosy_outlook
-
-Host pve-yy-work1
-    User root
-    HostName 10.188.88.100
-    Port 22
-    IdentityFile /Users/mosy/.ssh/id_rsa_mosy_outlook
 
 ########################################################################################################
 

@@ -19,7 +19,7 @@
     zipHead = !git archive --format=zip HEAD --output
     rmd = !git ls-files -d  -z | xargs -0 git rm
 [mergetool "sourcetree"]
-	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
+	cmd = /usr/local/bin/bcomp \"$LOCAL\" \"$REMOTE\" \"$BASE\" \"$MERGED\"
 	trustExitCode = true
 [log]
     date = local
@@ -49,10 +49,10 @@
 [user]
 	name = mosy
 	email = mmosy@outlook.com
-	signingKey = 7008B0D300D7E9180C96188D79CAD89A7781CF5E
+	signingkey = BB854B0A5B5EF51EC6A22BDA8107FF61FAF7E661
 [commit]
 	template = /Users/mosy/.stCommitMsg
-	gpgSign = true
+	gpgsign = true
 [mergetool]
     keepBackup = false
 [filter "lfs"]
@@ -63,11 +63,9 @@
 [pull]
 	rebase = false
 [gpg]
-	program = /usr/local/MacGPG2/bin/gpg2
+	program = /opt/homebrew/bin/gpg
 	format = openpgp
 [tag]
 	forceSignAnnotated = false
 [gpg "ssh"]
 	program = ssh-keygen
-[credential]
-	helper = !cnb git-credential

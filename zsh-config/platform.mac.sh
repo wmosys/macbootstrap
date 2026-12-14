@@ -34,9 +34,22 @@ function ip() {
 PROXY_HTTP_PORT=17893   # HTTP/HTTPS 代理端口
 PROXY_SOCKS_PORT=17893  # SOCKS5 代理端口
 
+# 经代理访问返回 204 的探针地址，测试代理连通性并输出结果
+# 仅供 proxy 函数在显式传入 -c 参数时调用，避免常规操作都发起网络请求
+function _proxy_check() {
+    local code
+    code=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 3 -m 8 https://www.google.com/generate_204)
+    if [ "$code" = "204" ]; then
+        echo -e "连通性      : ${green}✔ 代理可用${NC}"
+    else
+        echo -e "连通性      : ${RED}✘ 代理不可用（HTTP $code，请确认代理客户端已启动、端口正确）${NC}"
+    fi
+}
+
 # 设置/关闭/查看终端代理
-# @param $1 子命令：on 开启代理 | off 关闭代理 | s 查看状态与连通性
-# @return 0 成功；代理不可用时在输出中提示（连接测试失败）
+# @param $1 子命令：on 开启代理 | off 关闭代理 | s 查看状态
+# @param $2 可选，-c 时附加连通性检查（如 p on -c、p s -c）；默认不检查
+# @return 0 成功；代理不可用时在输出中提示（仅 -c 时执行连接测试）
 function proxy() {
     case "$1" in
     on)
@@ -48,7 +61,7 @@ function proxy() {
         # 本地地址不走代理，避免访问本机服务被转发到代理
         export no_proxy="localhost,127.0.0.1,::1" NO_PROXY="localhost,127.0.0.1,::1"
         echo "终端代理已开启：HTTP/HTTPS -> 127.0.0.1:${PROXY_HTTP_PORT}，SOCKS5 -> 127.0.0.1:${PROXY_SOCKS_PORT}"
-        proxy s
+        proxy s $2
         ;;
     off)
         unset http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY no_proxy NO_PROXY
@@ -62,20 +75,17 @@ function proxy() {
         echo -e "http_proxy  : ${green}${http_proxy}${NC}"
         echo -e "https_proxy : ${green}${https_proxy}${NC}"
         echo -e "all_proxy   : ${green}${all_proxy}${NC}"
-        # 连通性测试：经代理访问返回 204 的探针地址
-        local code
-        code=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 3 -m 8 https://www.google.com/generate_204)
-        if [ "$code" = "204" ]; then
-            echo -e "连通性      : ${green}✔ 代理可用${NC}"
-        else
-            echo -e "连通性      : ${RED}✘ 代理不可用（HTTP $code，请确认代理客户端已启动、端口正确）${NC}"
+        # 连通性测试：仅显式传入 -c 时执行，避免每次查看状态都发起网络请求
+        if [ "$2" = "-c" ]; then
+            _proxy_check
         fi
         ;;
     *)
-        echo "Usage: p {on|off|s}"
-        echo "p on : 开启终端代理（export 环境变量，只影响当前会话）"
-        echo "p off: 关闭终端代理（清除环境变量）"
-        echo "p s  : 查看终端代理状态与连通性"
+        echo "Usage: p {on|off|s} [-c]"
+        echo "p on    : 开启终端代理（export 环境变量，只影响当前会话）"
+        echo "p off   : 关闭终端代理（清除环境变量）"
+        echo "p s     : 查看终端代理状态"
+        echo "[-c]    : 附加连通性检查，如 p on -c、p s -c（默认不检查）"
         ;;
     esac
 }
